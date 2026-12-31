@@ -1,6 +1,6 @@
 import YKStudioPluginSDK
 
-/// 入口。コマンド 1 つ、パネル 1 つ、エフェクト 1 つを追加します。
+/// 入口。コマンド 2 つ、パネル 1 つ、エフェクト 1 つを追加します。
 struct StampPlugin: Plugin {
     func register(_ registrar: PluginRegistrar) throws {
         let log = registrar.log
@@ -26,6 +26,19 @@ struct StampPlugin: Plugin {
                     ])
                 }
                 log.info("スタンプを \(seconds) 秒に配置しました")
+            }
+        ))
+
+        registrar.add(PluginCommand(
+            id: "\(registrar.pluginID).pair",
+            title: "スタンプを 2 つ配置",
+            exposure: .externalTools,
+            run: { project, _ in
+                try await project.edit("スタンプを 2 つ配置") { edit in
+                    for second in [3, 5] {
+                        try await edit.run("shapes.place", ["kind": "ellipse", "at": .string("\(second)s"), "length": "1s"])
+                    }
+                }
             }
         ))
 
