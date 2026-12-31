@@ -1,0 +1,9 @@
+{
+  "format": "ykst-plugin",
+  "formatVersion": 1,
+  "id": "io.github.axafy5479.stamp",
+  "name": "スタンプ",
+  "version": "1.0",
+  "author": "Axafy5479",
+  "swift": { "sdk": 3, "main": "StampPlugin", "sources": "Sources" }
+}
